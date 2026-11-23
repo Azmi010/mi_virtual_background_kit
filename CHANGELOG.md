@@ -6,7 +6,7 @@ During 0.x, changes that break consumer code (a new subclass of
 entry starts with **Breaking:**. New `BackgroundQuality` fields are non-breaking
 as long as they have defaults that preserve the previous behavior.
 
-## Unreleased
+## 0.2.2
 
 * Android: align the native `io.github.webrtc-sdk:android` pin to
   `150.7871.04`, matching `flutter_webrtc 1.6.3`, the upper bound of the

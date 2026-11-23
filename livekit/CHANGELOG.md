@@ -1,4 +1,4 @@
-## Unreleased
+## 0.2.1
 
 * **Breaking:** raise the minimum SDK to Dart 3.10.0 and Flutter 3.38.0.
   These are the real floors of `livekit_client 2.13.1` and newer. The previous

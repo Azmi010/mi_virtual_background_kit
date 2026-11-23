@@ -35,9 +35,9 @@ Flutter 3.27 or newer.
 
 ```yaml
 dependencies:
-  mi_virtual_background_kit: ^0.2.0
+  mi_virtual_background_kit: ^0.2.2
   # Add only if you use LiveKit:
-  mi_virtual_background_kit_livekit: ^0.2.0
+  mi_virtual_background_kit_livekit: ^0.2.1
 ```
 
 ### Native setup

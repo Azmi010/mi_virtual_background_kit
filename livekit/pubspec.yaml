@@ -2,7 +2,7 @@ name: mi_virtual_background_kit_livekit
 description: >-
   LiveKit adapter for mi_virtual_background_kit: attach virtual backgrounds to
   LiveKit local video tracks. On-device, no network, no telemetry.
-version: 0.2.0
+version: 0.2.1
 repository: https://github.com/Azmi010/mi_virtual_background_kit
 issue_tracker: https://github.com/Azmi010/mi_virtual_background_kit/issues
 topics:

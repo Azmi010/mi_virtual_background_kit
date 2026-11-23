@@ -142,7 +142,7 @@ The recommended path is the separate adapter package
 
 ```yaml
 dependencies:
-  mi_virtual_background_kit_livekit: ^0.2.0
+  mi_virtual_background_kit_livekit: ^0.2.1
 ```
 
 ```dart

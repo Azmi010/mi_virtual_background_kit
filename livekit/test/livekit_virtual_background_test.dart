@@ -37,16 +37,18 @@ void main() {
     await adapter.dispose();
   });
 
-  test('attach forwards the underlying MediaStreamTrack id and quality',
-      () async {
-    await adapter.attach(
-      track,
-      quality: const BackgroundQuality(segmentationWidth: 128),
-    );
+  test(
+    'attach forwards the underlying MediaStreamTrack id and quality',
+    () async {
+      await adapter.attach(
+        track,
+        quality: const BackgroundQuality(segmentationWidth: 128),
+      );
 
-    expect(platform.attachedIds, ['track-1']);
-    expect(platform.qualities.single?['segmentationWidth'], 128);
-  });
+      expect(platform.attachedIds, ['track-1']);
+      expect(platform.qualities.single?['segmentationWidth'], 128);
+    },
+  );
 
   test('setEffect forwards the serialized effect', () async {
     await adapter.setEffect(const BlurEffect(radius: 12));
@@ -67,10 +69,7 @@ void main() {
     await adapter.attach(track);
     final next = FakeMediaStreamTrack('track-2');
     // ignore: invalid_use_of_internal_member
-    track.updateMediaStreamAndTrack(
-      FakeMediaStream('stream-2', [next]),
-      next,
-    );
+    track.updateMediaStreamAndTrack(FakeMediaStream('stream-2', [next]), next);
 
     await pumpEvents();
 
@@ -83,10 +82,7 @@ void main() {
     platform.attachedIds.clear();
     final next = FakeMediaStreamTrack('track-3');
     // ignore: invalid_use_of_internal_member
-    track.updateMediaStreamAndTrack(
-      FakeMediaStream('stream-3', [next]),
-      next,
-    );
+    track.updateMediaStreamAndTrack(FakeMediaStream('stream-3', [next]), next);
 
     await pumpEvents();
 
@@ -102,10 +98,7 @@ void main() {
     platform.attachedIds.clear();
     final next = FakeMediaStreamTrack('track-4');
     // ignore: invalid_use_of_internal_member
-    track.updateMediaStreamAndTrack(
-      FakeMediaStream('stream-4', [next]),
-      next,
-    );
+    track.updateMediaStreamAndTrack(FakeMediaStream('stream-4', [next]), next);
 
     await pumpEvents();
 
@@ -148,8 +141,8 @@ class FakePlatform extends MiVirtualBackgroundKitPlatform
 
 class FakeMediaStream extends MediaStream {
   FakeMediaStream(String id, List<MediaStreamTrack> tracks)
-      : _tracks = tracks,
-        super(id, 'fake');
+    : _tracks = tracks,
+      super(id, 'fake');
 
   final List<MediaStreamTrack> _tracks;
 
@@ -160,8 +153,10 @@ class FakeMediaStream extends MediaStream {
   Future<void> getMediaTracks() async {}
 
   @override
-  Future<void> addTrack(MediaStreamTrack track,
-      {bool addToNative = true}) async {
+  Future<void> addTrack(
+    MediaStreamTrack track, {
+    bool addToNative = true,
+  }) async {
     _tracks.add(track);
   }
 

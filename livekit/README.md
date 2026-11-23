@@ -10,8 +10,11 @@ All processing stays on-device. No network calls, no telemetry.
 
 ```yaml
 dependencies:
-  mi_virtual_background_kit_livekit: ^0.2.0
+  mi_virtual_background_kit_livekit: ^0.2.1
 ```
+
+Requires Dart 3.10.0 and Flutter 3.38.0 or newer — the floors of
+`livekit_client 2.13.1` and newer.
 
 ## Usage
 
