@@ -1,10 +1,23 @@
-## 0.x policy note
+## API change policy
 
-During 0.x, changes that break consumer code (a new subclass of
-`sealed class VirtualBackgroundEffect`, a new error code on
-`BackgroundException`) are allowed in a **minor** release and the changelog
-entry starts with **Breaking:**. New `BackgroundQuality` fields are non-breaking
-as long as they have defaults that preserve the previous behavior.
+0.x releases allowed consumer-breaking changes in a **minor** release, with a
+changelog entry starting with **Breaking:**. New `BackgroundQuality` fields were
+non-breaking as long as they carried a default that preserved the previous
+behavior.
+
+From 1.0.0 onward the public API is frozen. Patch releases fix defects, minor
+releases only add API, and a new effect type, error code, or fallback action
+waits for 2.0.0. Deprecated members are kept for at least one minor release
+before removal. The full rules are in
+[ADR 0005](doc/adr/0005-post-1.0-api-policy.md); the README has the short
+version.
+
+## 1.0.0 (unreleased)
+
+No consumer code changes are required when moving from 0.2.x to 1.0.0. The
+public API is frozen at the 0.2.x shape and follows
+[ADR 0005](doc/adr/0005-post-1.0-api-policy.md). The detailed entries are added
+at release time.
 
 ## 0.2.2
 

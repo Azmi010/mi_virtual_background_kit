@@ -194,6 +194,20 @@ Conservative defaults (`segmentationWidth: 256`) can be tuned per call with
 `BackgroundQuality`; 32-bit devices segment noticeably slower — start with
 `BackgroundQuality.low` there.
 
+## Versioning and API stability
+
+Starting with 1.0.0 the public API is frozen at the 0.2.x shape.
+
+- **Patch** releases fix defects. **Minor** releases only add API. A new effect
+  type, a new error code, or a new `FallbackAction` value waits for 2.0.0,
+  because exhaustive `switch` statements in your code would stop compiling.
+- A member that is going away is deprecated for at least one minor release
+  before removal, and removal happens in a major release.
+- The adapter (`mi_virtual_background_kit_livekit`) is versioned separately and
+  follows the same rules.
+
+The full policy is [ADR 0005](https://github.com/Azmi010/mi_virtual_background_kit/blob/main/doc/adr/0005-post-1.0-api-policy.md).
+
 ## Documentation
 
 - [Integration guide (flutter_webrtc + LiveKit)](https://github.com/Azmi010/mi_virtual_background_kit/blob/main/doc/integration.md)
@@ -201,6 +215,7 @@ Conservative defaults (`segmentationWidth: 256`) can be tuned per call with
 - [Benchmark results](https://github.com/Azmi010/mi_virtual_background_kit/blob/main/doc/benchmark.md)
 - [Test matrix](https://github.com/Azmi010/mi_virtual_background_kit/blob/main/doc/test-matrix.md)
 - [Architecture decisions (ADR)](https://github.com/Azmi010/mi_virtual_background_kit/blob/main/doc/adr/0001-core-architecture.md)
+- [Post-1.0 API policy (ADR 0005)](https://github.com/Azmi010/mi_virtual_background_kit/blob/main/doc/adr/0005-post-1.0-api-policy.md)
 - [Example app](https://github.com/Azmi010/mi_virtual_background_kit/blob/main/example)
 
 ## Limitations
