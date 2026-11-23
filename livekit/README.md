@@ -13,8 +13,9 @@ dependencies:
   mi_virtual_background_kit_livekit: ^0.2.1
 ```
 
-Requires Dart 3.10.0 and Flutter 3.38.0 or newer — the floors of
-`livekit_client 2.13.1` and newer.
+Requires Dart 3.10.0 and Flutter 3.38.1 or newer. `livekit_client 2.13.1` sets
+the Dart floor; Flutter 3.38.0 shipped a beta Dart build, so 3.38.1 is the
+first patch that satisfies `^3.10.0`.
 
 ## Usage
 

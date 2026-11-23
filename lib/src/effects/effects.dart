@@ -49,7 +49,9 @@ final class ColorEffect extends VirtualBackgroundEffect {
   @override
   Map<String, Object?> toMap() => <String, Object?>{
         'type': 'color',
-        'color': color.toARGB32(),
+        // toARGB32() is newer than the 3.27 floor; value is the same ARGB int.
+        // ignore: deprecated_member_use
+        'color': color.value,
       };
 }
 
