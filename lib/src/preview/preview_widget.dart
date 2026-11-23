@@ -16,6 +16,9 @@ class VirtualBackgroundPreview extends StatefulWidget {
   ///
   /// The widget calls `controller.start()` when the controller has not started
   /// yet. A failed start is shown in place of the video with a retry button.
+  ///
+  /// The widget never stops the camera: the controller owns it, so call
+  /// `controller.stop()` or `controller.dispose()` when the screen is gone.
   const VirtualBackgroundPreview({
     super.key,
     required this.controller,

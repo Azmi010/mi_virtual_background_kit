@@ -60,8 +60,13 @@ class MiVirtualBackgroundKit {
   /// (including `autoRecovery`). The first attach falls back to
   /// [BackgroundQuality] defaults.
   ///
+  /// Calling this again while attached replaces the native processor and
+  /// re-applies the last effect, so a camera switch keeps the background.
+  ///
   /// Throws [InvalidTrackException] if the track is null or has no id.
+  /// Throws [ArgumentError] if [quality] values are out of range.
   /// Throws [UnsupportedPlatformException] if the platform rejects the track.
+  /// Throws [StateError] if the kit was disposed.
   Future<void> attach(
     MediaStreamTrack track, {
     BackgroundQuality? quality,
@@ -85,6 +90,9 @@ class MiVirtualBackgroundKit {
   }
 
   /// Updates the processing [quality] configuration at runtime (FR-11).
+  ///
+  /// Throws [ArgumentError] if a value is out of range.
+  /// Throws [StateError] if the kit was disposed.
   Future<void> setQuality(BackgroundQuality quality) async {
     _ensureNotDisposed();
     _validateQuality(quality);
@@ -97,6 +105,7 @@ class MiVirtualBackgroundKit {
   ///
   /// Throws [ArgumentError] if a blur radius is out of range.
   /// Throws [InvalidImageException] if an image source is empty.
+  /// Throws [StateError] if the kit was disposed.
   Future<void> setEffect(VirtualBackgroundEffect effect) async {
     _ensureNotDisposed();
     _validateEffect(effect);
@@ -112,7 +121,10 @@ class MiVirtualBackgroundKit {
   /// `FallbackAction.recovered` event when the effect was actually disabled;
   /// otherwise the call is a silent no-op, so it is safe to call any time.
   ///
-  /// Does nothing when the kit is detached or no effect was ever set.
+  /// Does nothing when the kit is detached, no effect was ever set, or the
+  /// last effect is [NoEffect].
+  ///
+  /// Throws [StateError] if the kit was disposed.
   Future<void> resumeEffect() async {
     _ensureNotDisposed();
     if (!_attached) return;
@@ -135,7 +147,9 @@ class MiVirtualBackgroundKit {
 
   /// Releases all native resources. Idempotent.
   ///
-  /// After dispose the kit is unusable; create a new instance instead.
+  /// After dispose [attach], [setEffect], [setQuality], and [resumeEffect]
+  /// throw [StateError]; [detach] is a no-op. [isSupported] and the streams
+  /// still delegate to the platform, which has released native state.
   Future<void> dispose() async {
     if (_disposed) return;
     await detach();

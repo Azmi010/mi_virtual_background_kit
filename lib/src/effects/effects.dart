@@ -24,9 +24,11 @@ sealed class VirtualBackgroundEffect {
 
 /// Blurs the background behind the person.
 final class BlurEffect extends VirtualBackgroundEffect {
+  /// Creates a blur effect with the given [radius].
   const BlurEffect({required this.radius});
 
-  /// Blur radius; higher is blurlier.
+  /// Blur radius; higher is blurlier. Must be in `(0, 100]`; the kit rejects
+  /// other values with [ArgumentError] when the effect is applied.
   final double radius;
 
   @override
@@ -38,6 +40,7 @@ final class BlurEffect extends VirtualBackgroundEffect {
 
 /// Replaces the background with a solid [color].
 final class ColorEffect extends VirtualBackgroundEffect {
+  /// Creates an effect that fills the background with [color].
   const ColorEffect(this.color);
 
   /// Fill color applied behind the person.
@@ -109,6 +112,7 @@ enum ImageSourceType {
 
 /// Disables background processing entirely (bypass).
 final class NoEffect extends VirtualBackgroundEffect {
+  /// Creates a bypass effect with no processing.
   const NoEffect();
 
   @override

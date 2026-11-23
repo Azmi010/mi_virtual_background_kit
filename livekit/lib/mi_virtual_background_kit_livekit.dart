@@ -43,6 +43,8 @@ class LiveKitVirtualBackground {
   /// The kit attaches to the underlying `MediaStreamTrack`, the same track the
   /// core package uses for `flutter_webrtc`. When [quality] is omitted, the core
   /// reuses the previous configuration.
+  ///
+  /// Throws [StateError] if the adapter was disposed.
   Future<void> attach(
     LocalVideoTrack track, {
     BackgroundQuality? quality,
@@ -53,13 +55,15 @@ class LiveKitVirtualBackground {
   }
 
   /// Applies [effect] without restarting the camera track.
+  ///
+  /// Throws [StateError] if the adapter was disposed.
   Future<void> setEffect(VirtualBackgroundEffect effect) =>
       _kit.setEffect(effect);
 
   /// Detaches from the current track. Idempotent.
   ///
   /// Room listeners stay active so a republished camera track is attached
-  /// automatically.
+  /// automatically. After [dispose] this is a no-op.
   Future<void> detach() async {
     await _trackSub?.call();
     _trackSub = null;

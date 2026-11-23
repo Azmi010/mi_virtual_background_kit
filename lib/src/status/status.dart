@@ -30,6 +30,7 @@ sealed class BackgroundException implements Exception {
 
 /// Device or OS cannot run this feature (FR-08, `unsupportedPlatform`).
 final class UnsupportedPlatformException extends BackgroundException {
+  /// Creates an unsupported-platform error.
   const UnsupportedPlatformException([super.message]);
 
   @override
@@ -38,6 +39,7 @@ final class UnsupportedPlatformException extends BackgroundException {
 
 /// Segmentation model failed to load (FR-08, `modelLoadFailed`).
 final class ModelLoadFailedException extends BackgroundException {
+  /// Creates a model-load failure error.
   const ModelLoadFailedException([super.message]);
 
   @override
@@ -46,6 +48,7 @@ final class ModelLoadFailedException extends BackgroundException {
 
 /// Track is null, disposed, or not a local video track (FR-08, `invalidTrack`).
 final class InvalidTrackException extends BackgroundException {
+  /// Creates an invalid-track error.
   const InvalidTrackException([super.message]);
 
   @override
@@ -54,6 +57,7 @@ final class InvalidTrackException extends BackgroundException {
 
 /// Background image missing, empty, or undecodable (FR-08, `invalidImage`).
 final class InvalidImageException extends BackgroundException {
+  /// Creates an invalid-image error.
   const InvalidImageException([super.message]);
 
   @override

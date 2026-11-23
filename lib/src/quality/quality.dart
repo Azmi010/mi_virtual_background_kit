@@ -17,6 +17,9 @@ enum BackgroundQualityPreset {
 class BackgroundQuality {
   /// Creates a [BackgroundQuality] configuration.
   ///
+  /// Values are not checked here; `attach` and `setQuality` throw
+  /// [ArgumentError] for out-of-range values.
+  ///
   /// - [segmentationWidth]: Width in pixels for person segmentation input.
   ///   Must be positive. Default is 256.
   /// - [edgeSmoothing]: Edge feathering / anti-aliasing amount in range `[0.0, 1.0]`.

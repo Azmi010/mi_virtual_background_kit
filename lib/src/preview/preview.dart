@@ -92,6 +92,9 @@ class VirtualBackgroundPreviewController extends ChangeNotifier {
 
   /// Applies [effect]. Before [start], the effect is remembered and applied on
   /// attach, matching [MiVirtualBackgroundKit.setEffect].
+  ///
+  /// Throws [StateError] after [releaseToCaller] or [dispose], because the
+  /// caller then owns the kit.
   Future<void> setEffect(VirtualBackgroundEffect effect) async {
     _ensureNotDisposed();
     if (_released) {
@@ -148,6 +151,10 @@ class VirtualBackgroundPreviewController extends ChangeNotifier {
   ///
   /// After handoff the caller owns the camera and kit, so this only marks the
   /// controller disposed.
+  ///
+  /// This override is async because camera and native release are async: await
+  /// it before dropping the last reference. Calling it through a
+  /// [ChangeNotifier] reference returns `void` and drops the returned future.
   @override
   Future<void> dispose() async {
     if (_disposed) return;
